@@ -1,0 +1,22 @@
+{
+  "name": "ai-agent-plugins",
+  "version": "0.1.0",
+  "description": "Personal AI agent plugins and skills",
+  "private": true,
+  "author": "Santiago Greco <fsgreco@fastmail.com> (https://github.com/fsgreco)",
+  "license": "MIT",
+  "repository": "github:fsgreco/ai-agent-plugins",
+  "homepage": "https://github.com/fsgreco/ai-agent-plugins#readme",
+  "bugs": "https://github.com/fsgreco/ai-agent-plugins/issues",
+  "keywords": ["pi-package", "agent-skills", "claude-code", "opencode"],
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "files": ["*/skills", "*/extensions", "*/prompts", "README.md", "LICENSE"],
+  "pi": {
+    "skills": ["*/skills"],
+    "extensions": ["*/extensions"],
+    "prompts": ["*/prompts"]
+  }
+}
