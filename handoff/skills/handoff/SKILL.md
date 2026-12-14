@@ -21,10 +21,10 @@ List `~/Desktop/handoffs/`, find the matching file (if qmd mcp or cli is availab
 Always show the diff, with or without `draft`:
 
 1. Copy the original to `/tmp/handoff-<file-name>.bak`.
-2. Write the full new version to `/tmp/handoff-<file-name>`.
-3. Run `diff -u /tmp/handoff-<file-name>.bak /tmp/handoff-<file-name>` and show the output inside a ```diff fenced block, so removed and added lines render in color.
-4. Without `draft`: move the new version over the original right away, and mention the backup path. If the user says "undo", restore the backup.
-5. With `draft`: ask the user to confirm, edit, or skip before moving. On skip, delete both temp files.
+2. Edit `~/Desktop/handoffs/<file-name>` in place.
+3. Run `diff -u /tmp/handoff-<file-name>.bak ~/Desktop/handoffs/<file-name>` and show the output inside a ```diff fenced block, so removed and added lines render in color.
+4. Mention the backup path. If the user says "undo", copy the backup over the file.
+5. With `draft`: ask the user to confirm, edit, or skip. On skip, restore the backup.
 
 The QMD index is refreshed manually, so after an update it still returns the previous version. Use that as a second fallback if the backup is gone, but always read the file on disk for current content.
 
