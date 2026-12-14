@@ -37,7 +37,8 @@ Append `- <text>` to today's log file. Show the entry added. Done.
 
 1. Look at the current conversation context and apply any directives.
 2. Write a one-line summary of the work done, under 100 characters, focusing on what was done and which artifact (PR, file, ticket).
-3. Unless the user said `draft`, append `- <summary>` to today's log file right away and show the entry added. The user may request corrections afterwards: edit that line in place.
+3. Read today's log file. If an entry already covers the same work, edit that line in place to reflect the new progress instead of appending a near-duplicate, and say so.
+4. Otherwise, unless the user said `draft`, append `- <summary>` to today's log file right away and show the entry added. The user may request corrections afterwards: edit that line in place.
 
 ## Example entries
 
