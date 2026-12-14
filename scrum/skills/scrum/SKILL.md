@@ -22,16 +22,22 @@ Ensure the scrum directory and today's file exist by running:
 mkdir -p ~/Desktop/scrum && touch ~/Desktop/scrum/$(date +%Y-%m-%d).md
 ```
 
-## 2. If the user provides text to log → direct log
+## Reading the user's input
 
-Append `- <text>` to today's log file. Confirm with the entry added. Done.
+- The word `draft` anywhere in the request: propose the entry and append only after the user confirms, edits, or skips. Strip `draft` before reading the rest.
+- Quoted text: the entry itself, logged verbatim.
+- Unquoted text: directives that shape the inferred entry (focus, artifact to mention, wording), not the entry itself.
+- No input: infer the entry from the conversation.
 
-## 3. If no specific text is provided → infer from context
+## 2. If the user provides quoted text → direct log
 
-1. Look at the current conversation context.
-2. Suggest a one-line summary of the work done — under 100 characters, focusing on what was done and which artifact (PR, file, ticket).
-3. Ask the user to confirm, edit, or skip the suggested entry.
-4. If confirmed, append `- <confirmed text>` to today's log file.
+Append `- <text>` to today's log file. Show the entry added. Done.
+
+## 3. Otherwise → infer from context
+
+1. Look at the current conversation context and apply any directives.
+2. Write a one-line summary of the work done, under 100 characters, focusing on what was done and which artifact (PR, file, ticket).
+3. Unless the user said `draft`, append `- <summary>` to today's log file right away and show the entry added. The user may request corrections afterwards: edit that line in place.
 
 ## Example entries
 

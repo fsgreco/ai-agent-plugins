@@ -7,9 +7,26 @@ description: Persist durable session knowledge as markdown files in ~/Desktop/ha
 
 Handoffs are long-term memory for future agents in any session, not a status log. Run `mkdir -p ~/Desktop/handoffs` first.
 
-## 1. If the user names an existing handoff file or topic → update
+## Reading the user's input
 
-List `~/Desktop/handoffs/`, find the matching file (if qmd mcp or cli is available use it), read it, and propose edits to that file. Never create a duplicate. Refresh the "as of" date.
+- The word `draft` anywhere in the request: show the proposed file name and full content, and write only after the user confirms. Strip `draft` before reading the rest.
+- Quoted text: content to include verbatim.
+- Unquoted text: directives that shape the handoff, not content. Examples: focus or topic, what to include or exclude, file name, task vs knowledge handoff. Apply them on top of the inference rules below.
+- No input: infer everything from the session.
+
+## 1. If the user names an existing handoff file or topic, or one already covers this topic → update
+
+List `~/Desktop/handoffs/`, find the matching file (if qmd mcp or cli is available use it), read it. Never create a duplicate. Refresh the "as of" date.
+
+Always show the diff, with or without `draft`:
+
+1. Copy the original to `/tmp/handoff-<file-name>.bak`.
+2. Write the full new version to `/tmp/handoff-<file-name>`.
+3. Run `diff -u /tmp/handoff-<file-name>.bak /tmp/handoff-<file-name>` and show the output inside a ```diff fenced block, so removed and added lines render in color.
+4. Without `draft`: move the new version over the original right away, and mention the backup path. If the user says "undo", restore the backup.
+5. With `draft`: ask the user to confirm, edit, or skip before moving. On skip, delete both temp files.
+
+The QMD index is refreshed manually, so after an update it still returns the previous version. Use that as a second fallback if the backup is gone, but always read the file on disk for current content.
 
 ## 2. Otherwise → infer from the session
 
@@ -27,9 +44,9 @@ Exclude (stale as soon as someone replies or pushes):
 - Message-drafting iterations and conversation ping-pong
 - Claims that were refuted during the session
 
-## 3. Always confirm before writing
+## 3. Write directly
 
-Show the proposed file name and full content. Ask the user to confirm, edit, or skip. Write only after confirmation.
+Unless the user said `draft`, write new files right away (updates follow section 1). Then show the path and the full written content so the user can request corrections afterwards. Apply corrections by editing the file in place.
 
 ## Lifecycle
 
